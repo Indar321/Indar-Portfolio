@@ -1,1 +1,2 @@
-export default function Services(){return <iframe className="legacy-frame" title="Services" src="/site/services.html" />;}
+import Portfolio from "../portfolio";
+export default function Services(){return <Portfolio page="services"/>;}

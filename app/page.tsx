@@ -1,1 +1,2 @@
-export default function Home(){return <iframe className="legacy-frame" title="Indar portfolio homepage" src="/site/index.html" />;}
+import Portfolio from "./portfolio";
+export default function Home(){return <Portfolio page="home"/>;}

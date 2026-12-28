@@ -1,1 +1,2 @@
-export default function Work(){return <iframe className="legacy-frame" title="Selected work" src="/site/work.html" />;}
+import Portfolio from "../portfolio";
+export default function Work(){return <Portfolio page="work"/>;}

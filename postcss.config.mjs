@@ -1,1 +1,1 @@
-const config = {}; export default config;
+const config = { plugins: {} }; export default config;

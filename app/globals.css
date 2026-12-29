@@ -10,8 +10,8 @@ body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);-
 a{color:inherit;text-decoration:none}
 button{font:inherit}
 ::selection{background:var(--lime);color:var(--ink)}
-.site-header{height:76px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;position:fixed;inset:0 0 auto;z-index:30;background:rgba(17,17,17,.88);backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .25s}
-.site-header.is-scrolled{border-color:var(--line)}
+.site-header{height:76px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;position:absolute;inset:0 0 auto;z-index:30;background:transparent;border-bottom:0;transition:none}
+.site-header.is-scrolled{background:transparent;border-color:transparent}
 .wordmark{font:28px/.9 var(--display);letter-spacing:.025em;white-space:nowrap}.wordmark span{color:var(--lime)}.wordmark sup{font:10px var(--mono);vertical-align:top;margin-left:3px}
 .header-center{display:flex;align-items:center;gap:13px;font:9px var(--mono);letter-spacing:.08em;color:#aaa}.header-center i{height:5px;width:5px;background:var(--lime);border-radius:50%}
 .menu-trigger{height:42px;padding:0 15px;border:1px solid #626262;border-radius:30px;background:transparent;color:var(--paper);display:flex;align-items:center;gap:12px;font:10px var(--mono);cursor:pointer;transition:background .2s,color .2s}.menu-trigger:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}.menu-icon{display:grid;place-items:center}

@@ -168,3 +168,84 @@ body{min-height:100vh}
 .contact-page .about-copy p{font-family:var(--mono,monospace);font-size:12px;line-height:1.7}
 .contact-page .pills a{background:#a83b31;color:white;border:0}
 @media(max-width:700px){.about-page .page-hero{min-height:620px}.about-page .section.dark,.about-page .timeline{padding:25px}.work-page .work-grid{grid-template-columns:1fr}.work-page .project:nth-child(n){transform:none}.work-page .split-note{display:block}.contact-page .page-hero{min-height:650px}.contact-page .section.dark{padding:25px}}
+
+/* Final reference-led page system — replaces leftover generic portfolio styling */
+:root{--paper:#f4f2eb;--ink:#111;--orange:#ff5b2e;--blue:#0758ee;--lime:#d7ff27}
+@media(hover:hover) and (pointer:fine){
+ html,body,a,button,[role=button],.work-poster{cursor:none!important}
+ .paint-cursor{z-index:10050!important;width:42px;height:42px;mix-blend-mode:difference!important;filter:invert(1) grayscale(1) contrast(2)!important;transform:translate(-8px,-8px) rotate(-45deg)}
+ .paint-cursor.is-link{transform:translate(-8px,-8px) rotate(-45deg) scale(1.28)}
+}
+.ink-splash{z-index:10040!important;width:90px;height:90px;animation:ink-pop .9s cubic-bezier(.16,.8,.2,1) forwards!important}
+.receipt-menu{z-index:10000!important}
+.receipt-menu.open{pointer-events:auto}
+.receipt-paper{animation:receipt-feed .65s cubic-bezier(.2,.75,.25,1) both}
+@keyframes receipt-feed{from{transform:translateY(-35px) scaleY(.92);opacity:0}to{transform:translateY(0) scaleY(1);opacity:1}}
+.receipt-link{position:relative}
+.receipt-link:hover{color:#f15b35}
+.receipt-link:hover i{border-color:#f15b35}
+.receipt-link:focus-visible,.menu-btn:focus-visible,.menu-close:focus-visible{outline:2px solid #f15b35;outline-offset:4px}
+.home-intro{background:#111;color:#f7f5ee;min-height:72vh;padding:30px clamp(22px,6vw,90px) 35px;display:flex;flex-direction:column;justify-content:space-between}
+.home-intro-top,.home-intro-bottom{display:flex;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.1em}
+.home-intro h1{font-size:clamp(76px,17vw,240px);line-height:.72;letter-spacing:-.11em;margin:9vh 0;font-weight:900}
+.home-intro h1 em{font-style:normal;color:#ff5937}
+.home-intro-bottom a{color:#f7f5ee;border-bottom:1px solid #f7f5ee;padding-bottom:5px}
+.home-course{padding-top:55px;padding-bottom:65px}
+.course-grid{transform:none;gap:10px}
+.course-tile{min-height:clamp(170px,20vw,270px);border-radius:0}
+.course-tile strong{font-size:clamp(24px,3.1vw,48px)}
+.word-manifesto{min-height:620px}
+.manifesto-line,.manifesto-alone{font-size:clamp(20px,3vw,44px)}
+.manifesto-words{font-size:clamp(25px,3.5vw,48px)}
+.quote-card{border-radius:2px;min-height:190px}
+.poster-front{border-radius:0}
+.home-review{min-height:720px}
+.review-front,.review-back{border-radius:0}
+.about-page{padding:34px 16px 70px;background:#d8d7d1}
+.about-letter{position:relative;width:min(920px,100%);min-height:1080px;margin:auto;padding:clamp(26px,6vw,76px);background:#f8f7f2;color:#1b1b1b;box-shadow:0 18px 60px #00000010;font-family:"Courier New",monospace}
+.letter-head{display:flex;align-items:flex-start;gap:30px;font-size:11px;line-height:1.4}
+.letter-head>span{background:#222;color:#fff;border-radius:20px;padding:4px 15px}
+.letter-head b{font-size:14px}
+.letter-address{display:flex;justify-content:space-between;gap:30px;margin:70px 8% 45px;font-size:11px;line-height:1.5}
+.letter-note{font-size:9px;display:inline-block;background:#222;color:#fff;padding:8px 12px;margin:5px 0 28px}
+.about-letter h1{font:normal 20px Georgia,serif;margin:18px 0}
+.letter-body{max-width:650px;margin-left:auto;font:14px/1.75 "Courier New",monospace}
+.letter-body p{margin:0 0 13px}
+.letter-body mark{background:#ffe46b;color:#151515;padding:0 2px}
+.letter-signoff{margin:35px 0 6px 12%;font:14px Georgia,serif}
+.letter-signature{margin-left:12%;font:italic 42px "Brush Script MT",cursive;transform:rotate(-7deg)}
+.letter-foot{position:absolute;left:clamp(26px,6vw,76px);right:clamp(26px,6vw,76px);bottom:28px;border-top:1px solid #aaa;padding-top:12px;display:flex;justify-content:space-between;font-size:9px}
+.letter-side{position:absolute;left:15px;top:48%;writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;letter-spacing:.1em;color:#777}
+.work-page{padding:0 0 50px}
+.work-heading{padding:55px clamp(22px,6vw,90px) 40px;background:#111;color:#f7f5ef}
+.work-heading>.mono{font-size:10px;letter-spacing:.1em}
+.work-heading h1{font-size:clamp(72px,16vw,220px);line-height:.72;letter-spacing:-.12em;margin:75px 0 55px}
+.work-heading h1 span{color:#ff5b2e}
+.work-heading p{max-width:390px;font-size:15px;line-height:1.5;margin-left:auto}
+.work-poster-stack{width:min(900px,92vw);margin:55px auto 35px;display:flex;flex-direction:column;align-items:center;padding-bottom:50px}
+.work-poster{display:flex;flex-direction:column;justify-content:space-between;position:relative;width:min(680px,88vw);min-height:300px;padding:clamp(22px,4vw,48px);margin-top:-45px;border:1px solid #ffffff50;box-shadow:0 18px 35px #0005;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .3s;isolation:isolate}
+.work-poster:first-child{margin-top:0}
+.work-poster:hover{transform:translateY(-16px) rotate(0deg) scale(1.025)!important;z-index:5;filter:saturate(1.15)}
+.work-poster .mono{font-size:10px;letter-spacing:.1em}
+.work-poster strong{font-size:clamp(52px,9vw,110px);line-height:.8;letter-spacing:-.09em}
+.work-poster small{font-size:11px;letter-spacing:.1em}
+.poster-virox{background:#e8ff00;color:#111;transform:rotate(-2deg);z-index:4}
+.poster-dt{background:#0758ee;color:white;transform:rotate(2deg);z-index:3}
+.poster-aayu{background:#2586a6;color:white;transform:rotate(-1.5deg);z-index:2}
+.poster-zev{background:#b58a3a;color:white;transform:rotate(1.8deg);z-index:1}
+.work-end{text-align:center;font-size:9px;color:#aaa;padding:35px 15px}
+.contact-page{padding:30px 16px 65px;background:#090909}
+.inquiry-sheet{position:relative;width:min(900px,100%);min-height:820px;margin:auto;background:#c7d1d4;color:#111;padding:clamp(26px,6vw,76px);box-shadow:0 25px 70px #0008;overflow:hidden}
+.inquiry-top{display:flex;justify-content:space-between;font-size:10px;border-bottom:1px solid #879397;padding-bottom:15px}
+.inquiry-mark{margin:40px auto 20px;width:74px;height:42px;border:3px solid #111;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;transform:rotate(-8deg)}
+.inquiry-dept{text-align:center;font-size:11px;line-height:1.5;margin-bottom:70px}
+.inquiry-sheet h1{font:900 clamp(35px,7vw,82px)/.92 "Courier New",monospace;letter-spacing:-.085em;max-width:760px}
+.inquiry-details{display:flex;justify-content:space-between;gap:20px;margin:60px 0 20px;font-size:10px}
+.inquiry-copy{max-width:520px;font:14px/1.7 "Courier New",monospace}
+.inquiry-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:35px}
+.inquiry-actions a{display:inline-block;background:#111;color:#f7f5ef;padding:12px 16px;font:11px "Courier New",monospace;text-decoration:none;transition:background .2s,transform .2s}
+.inquiry-actions a:hover{background:#a83b31;transform:translateY(-4px)}
+.inquiry-stamp{position:absolute;right:9%;bottom:17%;color:#a83b31;border:2px solid #a83b31;padding:9px 12px;font-size:10px;font-weight:900;transform:rotate(-9deg)}
+.inquiry-foot{position:absolute;bottom:25px;left:clamp(26px,6vw,76px);right:clamp(26px,6vw,76px);border-top:1px solid #879397;padding-top:12px;display:flex;justify-content:space-between;gap:20px;font-size:9px}
+@media(max-width:700px){.home-intro{min-height:65vh}.home-intro-top,.home-intro-bottom{font-size:8px}.home-intro h1{font-size:19vw}.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.course-tile{min-height:155px;padding:15px}.course-tile strong{font-size:25px}.word-manifesto{grid-template-columns:1fr;gap:22px;padding:55px 22px}.manifesto-line,.manifesto-alone{white-space:normal;text-align:left}.manifesto-words{font-size:34px}.quote-card{min-height:150px}.home-review{min-height:590px}.review-front,.review-back{min-height:390px}.about-letter{min-height:1050px}.letter-address{margin:45px 0 35px}.letter-body{font-size:12px;margin-left:0}.letter-side{display:none}.work-heading h1{margin:55px 0 40px}.work-poster{min-height:245px}.inquiry-sheet{min-height:760px}.inquiry-dept{margin-bottom:50px}.inquiry-details{display:block;line-height:2;margin-top:45px}.inquiry-stamp{bottom:13%;right:8%}.inquiry-foot{font-size:8px;flex-direction:column;gap:5px}}
+@media(prefers-reduced-motion:reduce){.receipt-paper{animation:none}.work-poster,.course-tile,.receipt-link span{transition:none}}

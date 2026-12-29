@@ -13,3 +13,19 @@ body{min-height:100vh}
 @keyframes ink-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(-18deg)}22%{opacity:1}62%{opacity:.95;transform:translate(-50%,-50%) scale(1.2) rotate(8deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65) rotate(18deg)}}
 @media (hover:none),(pointer:coarse){.paint-cursor,.ink-splash{display:none}}
 @media(prefers-reduced-motion:reduce){.ink-splash{animation:none;opacity:0}}
+
+/* Stacked project information cards inspired by the supplied reference */
+.project-art{position:relative;isolation:isolate;overflow:hidden}
+.project-hover{position:absolute;z-index:4;inset:8%;padding:clamp(18px,3vw,34px);border-radius:16px;background:#090909;color:#f7f5ef;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transform:translateY(22px) rotate(-2deg) scale(.94);transition:opacity .28s ease,transform .48s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 45px #0005;border:1px solid #ffffff20;pointer-events:none}
+.project:hover .project-hover,.project:focus-visible .project-hover{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+.project-hover:before,.project-hover:after{content:"";position:absolute;z-index:-1;inset:0;border-radius:16px;background:#252525;transform:translate(9px,9px) rotate(2deg);opacity:.75}
+.project-hover:after{background:#444;transform:translate(16px,15px) rotate(3.5deg);opacity:.35}
+.project-hover-top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff35;padding-bottom:16px}
+.project-hover-top .mono{font-size:9px;letter-spacing:.1em;color:#aaa;text-align:right}
+.project-logo{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:21px;letter-spacing:-.08em;flex:none;background:#f5f1e8;color:#111}
+.logo-virox{background:#e8ff00}.logo-dt{background:#2563eb;color:#fff;font-size:16px}.logo-aayu{background:#2586a6;color:#fff}.logo-zev{background:#b58a3a;color:#fff}
+.project-hover h3{font-size:clamp(27px,3vw,48px);line-height:.98;letter-spacing:-.055em;margin:18px 0 10px;max-width:11ch}
+.project-hover p{font-size:clamp(12px,1.05vw,15px);line-height:1.5;color:#c9c9c9;max-width:36ch;margin:0}
+.hover-visit{font:600 10px/1.2 var(--mono,monospace);letter-spacing:.1em;border-top:1px solid #ffffff35;padding-top:14px;margin-top:18px}
+@media(hover:none),(pointer:coarse){.project-hover{opacity:1;position:relative;inset:auto;margin:12px;border-radius:12px;transform:none;min-height:240px}.project-hover:before,.project-hover:after{display:none}}
+@media(prefers-reduced-motion:reduce){.project-hover{transition:none}}

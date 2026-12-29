@@ -5,12 +5,20 @@ body{min-height:100vh}
 /* User-supplied pencil mark as the desktop cursor; supplied ink artwork for clicks. */
 @media (hover:hover) and (pointer:fine){
   html,body,a,button,[role=button]{cursor:none!important}
-  .paint-cursor{position:fixed;z-index:9999;left:0;top:0;width:48px;height:48px;pointer-events:none;opacity:0;transform:translate(-10px,-10px) rotate(45deg);transition:opacity .16s ease,transform .18s ease;will-change:left,top;background:url("/site/assets/pencil-cursor.svg") center/contain no-repeat;filter:drop-shadow(1px 2px 1px #0003)}
+  .paint-cursor{position:fixed;z-index:9999;left:0;top:0;width:48px;height:48px;pointer-events:none;opacity:0;transform:translate(-10px,-10px) rotate(-45deg);transition:opacity .16s ease,transform .18s ease;will-change:left,top;background:url("/site/assets/pencil-cursor.svg") center/contain no-repeat;filter:drop-shadow(1px 2px 1px #0003)}
   .paint-cursor.visible{opacity:1}
-  .paint-cursor.is-link{transform:translate(-10px,-10px) rotate(45deg) scale(1.16)}
+  .paint-cursor.is-link{transform:translate(-10px,-10px) rotate(-45deg) scale(1.16)}
 }
 .ink-splash{position:fixed;z-index:9998;width:76px;height:76px;pointer-events:none;transform:translate(-50%,-50%) scale(.15) rotate(-18deg);background:url("/site/assets/ink-splash.svg") center/contain no-repeat;animation:ink-pop .58s cubic-bezier(.16,.8,.3,1) forwards}
-@keyframes ink-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(-18deg)}22%{opacity:1}62%{opacity:.95;transform:translate(-50%,-50%) scale(1.2) rotate(8deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65) rotate(18deg)}}
+@keyframes ink-pop{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.08) rotate(-65deg)}
+  12%{opacity:1;transform:translate(-50%,-50%) scale(.62) rotate(-25deg)}
+  28%{opacity:1;transform:translate(-50%,-50%) scale(1.28,.82) rotate(18deg)}
+  43%{opacity:.96;transform:translate(-50%,-50%) scale(.92,1.2) rotate(82deg)}
+  61%{opacity:.82;transform:translate(-50%,-50%) scale(1.38) rotate(165deg)}
+  78%{opacity:.48;transform:translate(-50%,-50%) scale(1.7) rotate(265deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(2.05) rotate(360deg)}
+}
 @media (hover:none),(pointer:coarse){.paint-cursor,.ink-splash{display:none}}
 @media(prefers-reduced-motion:reduce){.ink-splash{animation:none;opacity:0}}
 

@@ -125,3 +125,46 @@ body{min-height:100vh}
 .receipt-total{display:flex;justify-content:space-between;font-size:clamp(20px,3vw,28px);margin:26px 0 0}.receipt-footer{text-align:center;font-size:9px;margin-top:40px;color:#777}
 .receipt-paper .menu-close{position:absolute;right:18px;top:12px;background:none;border:0;font-size:28px;color:#111;cursor:pointer}
 @media(max-width:700px){.course-grid{grid-template-columns:repeat(2,minmax(0,1fr));transform:none}.course-tile{min-height:165px}.course-head{font-size:8px}.word-manifesto{grid-template-columns:1fr;min-height:600px;text-align:left}.manifesto-line,.manifesto-alone{text-align:left;white-space:normal}.manifesto-words{font-size:34px}.poster-front{width:90%;min-height:350px}.poster-back{width:80%;height:340px}.review-front,.review-back{min-height:400px}.quote-card{min-height:150px}.receipt-paper{padding:28px 22px}.receipt-link{font-size:19px}}
+
+/* About page — Swiss editorial correspondence on warm paper */
+.about-page{background:#e9e8e2;color:#171717;padding:36px 0 70px}
+.about-page .page-hero{width:min(930px,92vw);min-height:720px;margin:0 auto;background:#f7f6f1;border:1px solid #c9c7be;padding:clamp(28px,6vw,76px);position:relative;box-shadow:0 18px 45px #0000000d;font-family:var(--mono,monospace)}
+.about-page .page-hero:before{content:"INDAR / PERSONAL CORRESPONDENCE";display:block;font-size:10px;letter-spacing:.12em;border-bottom:1px solid #999;padding-bottom:16px;margin-bottom:50px}
+.about-page .page-hero:after{content:"DESIGNER / FOUNDER / BUILDER";position:absolute;right:18px;top:50%;writing-mode:vertical-rl;font-size:9px;letter-spacing:.12em;color:#777}
+.about-page .page-hero h1{font-size:clamp(48px,8vw,94px);line-height:.92;letter-spacing:-.08em;font-family:Georgia,serif;font-weight:500;margin:50px 0}
+.about-page .page-hero h1 span{background:linear-gradient(transparent 60%,#ffe35b 60%);color:#171717}
+.about-page .page-intro{font-family:Georgia,serif;font-size:clamp(16px,2vw,21px);line-height:1.5;max-width:560px;margin-left:auto}
+.about-page .page-hero .eyebrow{font-size:10px}
+.about-page .section.dark{background:#f7f6f1;color:#171717;margin:35px auto;width:min(930px,92vw);padding:50px}
+.about-page .about-big{font-family:Georgia,serif}
+.about-page .about-copy p{font-family:var(--mono,monospace);font-size:13px;line-height:1.7}
+.about-page .timeline{width:min(930px,92vw);margin:auto;background:#f7f6f1;padding:40px}
+/* Work page — layered poster archive */
+.work-page{background:#0b0b0b;color:#f5f4ef;padding:30px 0 70px;overflow:hidden}
+.work-page .page-hero{padding-top:70px;padding-bottom:65px}
+.work-page .page-hero h1{font-size:clamp(70px,13vw,170px);line-height:.78;letter-spacing:-.1em}
+.work-page .page-hero h1 span{color:#ff5a32}
+.work-page .split-note{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-top:45px}
+.work-page .page-intro{max-width:430px;font-size:18px}
+.work-page .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.work-page .project:nth-child(2){transform:translateY(65px)}
+.work-page .project:nth-child(3){transform:translateY(-25px)}
+.work-page .project:nth-child(4){transform:translateY(35px)}
+.work-page .project-art{border:1px solid #ffffff35}
+.work-page .project-meta{color:#f5f4ef}
+.work-page .section.dark{background:#f15b35;color:#111;margin-top:100px}
+.work-page .timeline article{border-color:#111}
+.work-page .timeline p{color:#252525}
+/* Contact page — blue-grey creative inquiry document */
+.contact-page{background:#080808;color:#111;padding:30px 0 70px}
+.contact-page .page-hero{width:min(900px,92vw);min-height:760px;margin:20px auto;background:#c7d1d4;color:#111;padding:clamp(30px,6vw,78px);position:relative;box-shadow:0 25px 80px #0009}
+.contact-page .page-hero:before{content:"INDAR / CREATIVE DEPARTMENT     INQUIRY FORM";display:block;font:700 11px/1.5 var(--mono,monospace);border-bottom:1px solid #68777b;padding-bottom:18px;margin-bottom:55px}
+.contact-page .page-hero:after{content:"INQUIRY FORM № 001 / COPY NO. 27";position:absolute;right:24px;bottom:25px;color:#9c332a;font:700 10px var(--mono,monospace);transform:rotate(-5deg)}
+.contact-page .page-hero h1{font:900 clamp(42px,7vw,80px)/.95 var(--mono,monospace);letter-spacing:-.09em;text-transform:uppercase;max-width:780px}
+.contact-page .page-hero h1 span{color:#a83b31}
+.contact-page .page-intro{font:13px/1.6 var(--mono,monospace);max-width:440px;margin-top:65px}
+.contact-page .section.dark{background:#c7d1d4;color:#111;width:min(900px,92vw);margin:auto;padding:45px}
+.contact-page .about-big{font-family:var(--mono,monospace);font-size:clamp(24px,4vw,44px)}
+.contact-page .about-copy p{font-family:var(--mono,monospace);font-size:12px;line-height:1.7}
+.contact-page .pills a{background:#a83b31;color:white;border:0}
+@media(max-width:700px){.about-page .page-hero{min-height:620px}.about-page .section.dark,.about-page .timeline{padding:25px}.work-page .work-grid{grid-template-columns:1fr}.work-page .project:nth-child(n){transform:none}.work-page .split-note{display:block}.contact-page .page-hero{min-height:650px}.contact-page .section.dark{padding:25px}}

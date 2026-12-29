@@ -1,5 +1,6 @@
 "use client";
 import {useMemo,useState} from "react";
+import PageSections from "./page-sections";
 import Link from "next/link";
 import {ArrowUpRight,ArrowLeft,ArrowRight,Check,Menu,X,Search,Download,Plus,Minus} from "lucide-react";
 
@@ -27,4 +28,4 @@ return <main className="inner-page"><Header/><section className="inner-hero"><di
 {leaf==="blog"&&<section className="inner-content"><div className="empty-state"><h2>STUDIO NOTES ARE IN PROGRESS.</h2><p>Articles will be published here as they are prepared.</p></div></section>}
 {["privacy","terms","refunds"].includes(leaf)&&<section className="inner-content legal-copy"><p>This document is a launch placeholder, not a final legal policy. DIGITALTRADE will publish the complete policy text before enabling the related data collection, paid checkout or account functionality.</p><p>For questions, contact <a href="mailto:hello@digital-trade.in">hello@digital-trade.in</a>.</p></section>}
 {leaf==="my-downloads"&&<section className="inner-content"><div className="security-notice"><h2>YOUR DOWNLOAD LIBRARY</h2><p>Sign-in and secure purchase verification are not connected yet. Your private downloads will appear here after authentication and one-time expiring links are implemented.</p></div></section>}
-<Footer/></main>}
+<PageSections path={path}/><Footer/></main>}

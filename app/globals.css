@@ -849,3 +849,52 @@ html:has(.portfolio-home-shell),body:has(.portfolio-home-shell){height:100%;min-
  .archive-stage .archive-note-stack article{min-height:190px}
 }
 @media(prefers-reduced-motion:reduce){.home-archive>.archive-tabs button{transition:none}.archive-stage>.archive-section{animation:none}}
+
+/* Homepage folder index — four tactile colour-coded file tabs */
+.archive-folder-home{height:calc(100svh - 72px);min-height:560px;display:flex;flex-direction:column;background:#f6f5f3;color:#111;overflow:hidden}
+.folder-home-head{height:112px;flex:0 0 112px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,4vw,60px);border-bottom:1px solid #171717}
+.folder-name{font-size:clamp(27px,3vw,42px);font-weight:850;letter-spacing:-.075em}
+.folder-name sup{font-size:.35em;vertical-align:top;margin-left:2px}
+.folder-specialty{font-size:clamp(9px,.9vw,12px);line-height:1.35;letter-spacing:.12em;text-align:right}
+.folder-list{flex:1;min-height:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));}
+.folder-row{position:relative;display:block;width:100%;min-height:0;border:0;border-radius:0;text-align:left;cursor:pointer;padding:clamp(24px,4vh,48px) clamp(28px,7vw,100px) 20px;background:var(--folder-colour);color:#101010;overflow:visible;isolation:isolate;transition:filter .25s ease}
+.folder-row:hover{filter:saturate(1.08) brightness(1.02)}
+.folder-work{--folder-colour:#ff8055}.folder-archive{--folder-colour:#fff5a8}.folder-about{--folder-colour:#c6e4f0}.folder-contact{--folder-colour:#f6c8e2}
+.folder-tab{position:absolute;left:clamp(25px,6vw,85px);top:-1px;transform:translateY(-55%);height:clamp(43px,6vh,62px);min-width:clamp(190px,23vw,300px);padding:0 30px;display:flex;align-items:center;gap:13px;border-radius:26px 26px 0 0;background:var(--folder-colour);font:800 clamp(18px,2.3vw,30px)/1 "Courier New",monospace;letter-spacing:-.06em;white-space:nowrap}
+.folder-tab:before{content:"";position:absolute;left:-25px;bottom:0;width:45px;height:24px;background:var(--folder-colour);clip-path:polygon(0 100%,100% 100%,100% 0,55% 0,45% 100%)}
+.folder-tab b{font-weight:900}
+.folder-decoration{position:absolute;right:17%;top:50%;transform:translateY(-50%) rotate(-12deg);font-size:clamp(48px,7vw,92px);font-weight:900;line-height:1;color:#a48cff;text-shadow:2px 2px 0 #111,-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.folder-row:hover .folder-decoration{transform:translateY(-50%) rotate(12deg) scale(1.14)}
+.folder-desc{position:absolute;left:clamp(28px,7vw,100px);bottom:clamp(16px,2vh,25px);font:11px/1.4 "Courier New",monospace;letter-spacing:.02em;max-width:35%;opacity:.7}
+.folder-arrow{position:absolute;right:clamp(28px,7vw,100px);bottom:clamp(16px,2vh,25px);font-size:22px}
+.folder-location{height:50px;flex:0 0 50px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,4vw,60px);font-size:10px;letter-spacing:.1em;background:#f6f5f3}
+.folder-location span{opacity:.55}
+.archive-detail-stage{height:calc(100svh - 72px);min-height:0;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.archive-back-index{position:absolute;z-index:5;top:15px;right:clamp(15px,3vw,40px);border:1px solid currentColor;border-radius:30px;padding:10px 15px;background:transparent;color:inherit;font:10px "Courier New",monospace;cursor:pointer}
+.archive-detail-stage>.archive-section{flex:1;min-height:0;overflow:hidden;padding:clamp(48px,7vh,80px) clamp(22px,6vw,90px) 25px}
+.archive-detail-stage .archive-section-meta{padding-bottom:10px}
+.archive-detail-stage .archive-section h2{font-size:clamp(48px,8vw,110px)}
+.archive-detail-stage .archive-projects{grid-template-columns:repeat(4,minmax(0,1fr))}
+.archive-detail-stage .archive-project{min-height:clamp(160px,30vh,300px)}
+.archive-detail-stage .archive-next-card{height:calc(100% - 55px);min-height:0}
+@media(max-width:700px){
+ .archive-folder-home{height:calc(100svh - 62px);min-height:0}
+ .folder-home-head{height:112px;flex-basis:112px;padding:0 20px}
+ .folder-name{font-size:28px}
+ .folder-specialty{font-size:9px}
+ .folder-list{grid-template-rows:repeat(4,minmax(0,1fr))}
+ .folder-row{padding:18px 20px 15px}
+ .folder-tab{left:20px;height:clamp(43px,5.8vh,57px);min-width:clamp(175px,42vw,245px);padding:0 22px;font-size:clamp(17px,5vw,25px);gap:10px;border-radius:23px 23px 0 0}
+ .folder-tab:before{left:-20px;width:35px;height:20px}
+ .folder-decoration{right:17%;font-size:clamp(45px,13vw,75px)}
+ .folder-desc{left:20px;bottom:13px;font-size:8px;max-width:53%}
+ .folder-arrow{right:20px;bottom:12px;font-size:18px}
+ .folder-location{height:38px;flex-basis:38px;padding:0 18px;font-size:8px}
+ .archive-detail-stage{height:calc(100svh - 62px)}
+ .archive-detail-stage>.archive-section{padding:55px 15px 15px}
+ .archive-detail-stage .archive-section h2{font-size:clamp(40px,11vw,68px)}
+ .archive-detail-stage .archive-projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .archive-detail-stage .archive-project{min-height:clamp(120px,22vh,190px)}
+ .archive-back-index{top:10px;right:12px;padding:8px 11px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.folder-row,.folder-decoration{transition:none}}

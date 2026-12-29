@@ -2,17 +2,14 @@
 html,body{min-height:100%;height:auto;overflow-x:hidden;overflow-y:auto}
 body{min-height:100vh}
 
-/* Custom desktop paintbrush cursor */
+/* User-supplied pencil mark as the desktop cursor; supplied ink artwork for clicks. */
 @media (hover:hover) and (pointer:fine){
   html,body,a,button,[role=button]{cursor:none!important}
-  .paint-cursor{position:fixed;z-index:9999;left:0;top:0;width:42px;height:42px;pointer-events:none;opacity:0;transform:translate(-5px,-5px) rotate(-35deg);transition:opacity .18s ease,transform .18s ease;will-change:left,top;mix-blend-mode:multiply}
+  .paint-cursor{position:fixed;z-index:9999;left:0;top:0;width:48px;height:48px;pointer-events:none;opacity:0;transform:translate(-10px,-10px) rotate(45deg);transition:opacity .16s ease,transform .18s ease;will-change:left,top;background:url("/site/assets/pencil-cursor.svg") center/contain no-repeat;filter:drop-shadow(1px 2px 1px #0003)}
   .paint-cursor.visible{opacity:1}
-  .paint-cursor:before{content:"";position:absolute;left:15px;top:2px;width:10px;height:27px;background:linear-gradient(90deg,#b9b9b9 0 18%,#f7f2e8 19% 75%,#858585 76%);border:1px solid #262626;border-radius:5px 5px 2px 2px;box-shadow:2px 2px 0 #1113}
-  .paint-cursor:after{content:"";position:absolute;left:15px;top:25px;width:10px;height:13px;background:#e8ff00;clip-path:polygon(0 0,100% 0,78% 68%,50% 100%,22% 68%);border:1px solid #111}
-  .paint-cursor span{position:absolute;left:13px;top:34px;width:14px;height:5px;background:#f23b2f;border-radius:50%;filter:blur(1px);opacity:.9}
-  .paint-cursor.is-link{transform:translate(-5px,-5px) rotate(-35deg) scale(1.2)}
+  .paint-cursor.is-link{transform:translate(-10px,-10px) rotate(45deg) scale(1.16)}
 }
-.ink-splash{position:fixed;z-index:9998;width:54px;height:54px;pointer-events:none;transform:translate(-50%,-50%) scale(.25);border-radius:50%;background:radial-gradient(circle at 48% 48%,#2838ff 0 10%,transparent 12%),radial-gradient(ellipse at 20% 28%,#f23b2f 0 7%,transparent 9%),radial-gradient(ellipse at 75% 24%,#e8ff00 0 8%,transparent 10%),radial-gradient(ellipse at 75% 75%,#2838ff 0 8%,transparent 10%),radial-gradient(ellipse at 24% 78%,#f23b2f 0 7%,transparent 9%);animation:ink-pop .48s cubic-bezier(.16,.8,.3,1) forwards}
-@keyframes ink-pop{0%{opacity:.95;transform:translate(-50%,-50%) scale(.2) rotate(-20deg)}55%{opacity:1;transform:translate(-50%,-50%) scale(1.45) rotate(12deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9) rotate(25deg)}}
+.ink-splash{position:fixed;z-index:9998;width:76px;height:76px;pointer-events:none;transform:translate(-50%,-50%) scale(.15) rotate(-18deg);background:url("/site/assets/ink-splash.svg") center/contain no-repeat;animation:ink-pop .58s cubic-bezier(.16,.8,.3,1) forwards}
+@keyframes ink-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(-18deg)}22%{opacity:1}62%{opacity:.95;transform:translate(-50%,-50%) scale(1.2) rotate(8deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65) rotate(18deg)}}
 @media (hover:none),(pointer:coarse){.paint-cursor,.ink-splash{display:none}}
 @media(prefers-reduced-motion:reduce){.ink-splash{animation:none;opacity:0}}

@@ -1,0 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+:root{--paper:#f4f1e9;--ink:#171a18;--muted:#77796f;--acid:#d7ff36;--pink:#ee5acb;--teal:#2a9d8f;--purple:#6850c8;--mono:"IBM Plex Mono",monospace;--display:"Bebas Neue",Impact,sans-serif}
+*{box-sizing:border-box}html{background:var(--paper);scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--mono)}button,a{font:inherit}button{cursor:pointer}::selection{background:var(--acid);color:var(--ink)}

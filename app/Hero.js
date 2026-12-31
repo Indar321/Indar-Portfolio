@@ -7,7 +7,8 @@ const M={"W": 250, "H": 445, "cols": 8, "stand": 429, "names": ["front", "fr", "
 const root=document.getElementById('hero'),stage=root.querySelector('.stage'),ch=root.querySelector('.hero-char'),say=root.querySelector('.say'),sc=root.querySelector('.scroll');
 let busy=0,facing='front',pokes=[],angle=0;
 function show(n){const i=M.names.indexOf(n);ch.style.backgroundImage='url(/atlas.webp)';ch.style.backgroundSize='800% 500%';ch.style.backgroundPosition=`${(i%M.cols)/(M.cols-1)*100}% ${Math.floor(i/M.cols)/4*100}%`}
-function showAngle(deg){const frame=Math.round((((deg%360)+360)%360)/12)%30;ch.style.backgroundImage='url(/turnaround-30-frames.webp)';ch.style.backgroundSize='600% 500%';ch.style.backgroundPosition=`${(frame%6)/5*100}% ${Math.floor(frame/6)/4*100}%`}
+const turnSprite=new Image();let hasTurnSprite=false;turnSprite.onload=()=>{hasTurnSprite=true;showAngle(angle)};turnSprite.src='/turnaround-30-frames.webp';
+function showAngle(deg){const frame=Math.round((((deg%360)+360)%360)/12)%30;if(!hasTurnSprite){const fallback=['front','fr','right','right','right','fr','front','fl','left','left','left','fl'];const i=Math.round(frame/30*12)%12;show(fallback[i]);return}ch.style.backgroundImage='url(/turnaround-30-frames.webp)';ch.style.backgroundSize='600% 500%';ch.style.backgroundPosition=`${(frame%6)/5*100}% ${Math.floor(frame/6)/4*100}%`}
 function react(name,text){
   clearTimeout(busy);show(name);say.textContent=text;say.classList.add('on');
   busy=setTimeout(()=>{busy=0;say.classList.remove('on');showAngle(angle)},2600);

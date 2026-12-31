@@ -22,7 +22,7 @@ ch.style.backgroundSize=`${M.cols*100}% ${M.rows*100}%`;
 function show(n){const i=poseIndex[n]??poseIndex[FRONT];ch.style.backgroundPosition=`${(i%M.cols)/(M.cols-1)*100}% ${Math.floor(i/M.cols)/(M.rows-1)*100}%`}
 function react(name,text){
   clearTimeout(busy);clearInterval(timer);timer=0;show(name);say.textContent=text;say.classList.add('on');
-  busy=setTimeout(()=>{busy=0;say.classList.remove('on');current=name;facing=FRONT;turn()},2600);
+  busy=setTimeout(()=>{busy=0;say.classList.remove('on');current=FRONT;show(FRONT);turn()},2600);
 }
 /* [x, y, width, height] in background-image pixels, then pose and line */
 const spots=[

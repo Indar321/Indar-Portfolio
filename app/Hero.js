@@ -8,7 +8,7 @@ const poseIndex={
   y0:0,y1:1,y2:2,y3:3,y4:4,y5:5,y6:6,y7:7,y8:8,y9:9,
   u0:10,u1:11,u2:12,u3:13,u4:14,u5:15,u6:16,u7:17,u8:18,u9:19,
   d0:20,d1:21,d2:22,d3:23,d4:24,d5:25,d6:26,d7:27,d8:28,d9:29,
-  paint:32,design:32,code:34,read:35,drink:36,eat:37,dance:38,groove:38,
+  paint:32,design:33,code:34,read:35,drink:36,eat:37,dance:38,groove:39,
   funny:40,peace:41,thumbs:42,heart:43,cool:44,selfie:45,travel:46,
   neutral:24,laugh:40,smile:40,think:31,surprised:40,angry:27,sleepy:30,
   stretch:37,idea:27,shocked:40,work:33,relax:38
@@ -30,7 +30,7 @@ const spots=[
  [110,225,80,55,'selfie','Say cheese!','Camera'],
  [100,0,430,100,'read','Always learning.','Bookshelf'],
  [335,125,185,215,'design','Design, develop, brand, create!','Skills board'],
- [135,340,245,72,'paint','Designing in my favourite tools.','Design apps'],
+ [135,340,245,72,'design','Designing in my favourite tools.','Design apps'],
  [80,425,355,80,'code','Shipping code…','Dev tools'],
  [555,15,195,275,'smile','That’s me!','Title poster'],
  [1030,65,175,220,'thumbs','I can do all of these.','Services list'],

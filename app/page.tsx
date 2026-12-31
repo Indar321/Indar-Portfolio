@@ -7,7 +7,7 @@ import { ArrowDownRight, ArrowUpRight, Asterisk, MoveUpRight } from "lucide-reac
 type Mood = "idle" | "laugh" | "sad" | "draw" | "hurry";
 
 function PixelDesigner({ mood, lookX, lookY }: { mood: Mood; lookX: number; lookY: number }) {
-  const headTransform = `translate(${lookX * 2.3}px, ${lookY * 1.8}px) rotate(${lookX * 1.1}deg)`;
+  const headTransform = `translate(${lookX * 5.5}px, ${lookY * 4}px) rotate(${lookX * 5.5}deg)`;
   return (
     <svg className={`pixel-person mood-${mood}`} viewBox="0 0 320 500" role="img" aria-label="Pixel-art illustration of a graphic designer wearing a dark hoodie, headphones and cargo trousers">
       <defs>
@@ -91,6 +91,8 @@ export default function Home() {
   const [look, setLook] = useState({ x: 0, y: 0 });
   const [isPointerActive, setIsPointerActive] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [spinning, setSpinning] = useState(false);
+  const spinTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cycleTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const reduceMotion = useReducedMotion();
@@ -129,6 +131,7 @@ export default function Home() {
       clearTimeout(start);
       if (idleTimer.current) clearTimeout(idleTimer.current);
       if (cycleTimer.current) clearInterval(cycleTimer.current);
+      if (spinTimer.current) clearTimeout(spinTimer.current);
     };
   }, [reduceMotion]);
 
@@ -177,10 +180,17 @@ export default function Home() {
           <div className="studio-rug" />
           <div className="studio-character">
             <motion.div className="character-aura" animate={{ opacity: [0.15, 0.3, 0.15], scale: [0.94, 1.04, 0.94] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} />
-            <div className="character-wrap"><PixelDesigner mood={mood} lookX={look.x} lookY={look.y} /></div>
+            <div className={`character-wrap${spinning ? " is-spinning" : ""}`}><PixelDesigner mood={mood} lookX={look.x} lookY={look.y} /></div>
           </div>
           <div className="character-status"><span className="status-cursor">▮</span><span>{mood === "idle" ? (isPointerActive ? "LOOKING AT YOUR CURSOR" : "WAITING FOR A NEW IDEA") : mood === "draw" ? "SKETCHING SOMETHING NEW" : mood === "laugh" ? "FOUND THAT QUITE FUNNY" : mood === "sad" ? "A LITTLE PIXEL OF SADNESS" : "RUSHING TO THE NEXT IDEA"}</span></div>
           <div className="stage-hint"><Asterisk size={14} /> MOVE YOUR CURSOR — HE FOLLOWS</div>
+          <div className="character-actions" aria-label="Character actions">
+            <button type="button" onClick={() => setMood("draw")} aria-label="Make the designer draw">DRAW</button>
+            <button type="button" onClick={() => setMood("laugh")} aria-label="Make the designer laugh">LAUGH</button>
+            <button type="button" onClick={() => setMood("sad")} aria-label="Make the designer sad">SAD</button>
+            <button type="button" onClick={() => setMood("hurry")} aria-label="Make the designer hurry">HURRY</button>
+            <button type="button" onClick={() => { setMood("idle"); setSpinning(true); if (spinTimer.current) clearTimeout(spinTimer.current); spinTimer.current = setTimeout(() => setSpinning(false), 1450); }} aria-label="Make the designer turn around">360°</button>
+          </div>
         </div>
         <div className="hero-index">IP / PORTFOLIO <span>© 2026</span></div>
       </section>

@@ -63,3 +63,8 @@ input,textarea,button{width:100%;min-width:0}
 @media (max-width:380px){
   #hero .cta{grid-template-columns:1fr}
 }
+
+/* 30-view character turnaround interaction */
+#hero .stage{touch-action:pan-y;cursor:grab}
+#hero .stage:active{cursor:grabbing}
+#hero .hero-char{background-repeat:no-repeat;image-rendering:auto}

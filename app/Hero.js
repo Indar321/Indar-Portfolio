@@ -8,10 +8,10 @@ const poseIndex={
   y0:0,y1:1,y2:2,y3:3,y4:4,y5:5,y6:6,y7:7,y8:8,y9:9,
   u0:10,u1:11,u2:12,u3:13,u4:14,u5:15,u6:16,u7:17,u8:18,u9:19,
   d0:20,d1:21,d2:22,d3:23,d4:24,d5:25,d6:26,d7:27,d8:28,d9:29,
-  neutral:24,laugh:25,smile:26,think:27,surprised:28,angry:29,sleepy:30,stretch:31,
-  paint:32,design:33,code:34,read:35,drink:36,eat:37,dance:38,groove:39,
-  funny:40,peace:41,thumbs:42,heart:43,cool:44,selfie:45,travel:46,
-  idea:27,shocked:28,work:33,relax:31
+  paint:24,design:25,code:26,read:27,drink:28,eat:29,dance:30,groove:31,
+  funny:32,peace:33,thumbs:34,heart:35,cool:36,selfie:37,travel:38,
+  neutral:24,laugh:32,smile:36,think:27,surprised:32,angry:32,sleepy:27,
+  stretch:25,idea:27,shocked:32,work:26,relax:25
 };
 const root=document.getElementById('hero'),stage=root.querySelector('.stage'),ch=root.querySelector('.hero-char'),say=root.querySelector('.say'),sc=root.querySelector('.scroll');
 let busy=0,facing='y5',current='y5',timer=0,pokes=[];

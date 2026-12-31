@@ -170,7 +170,7 @@ export default function Hero() {
       character.style.height = `${(M.H * scale / imageHeight) * 100}%`;
       character.style.backgroundSize = `${M.cols * 100}% ${M.rows * 100}%`;
 
-      const imageUrl = isMobile ? '/mobile-room.webp' : '/bg.jpg';
+      const imageUrl = isMobile ? 'https://raw.githubusercontent.com/Indar321/Indar-Portfolio/main/mobile-room.webp' : 'https://raw.githubusercontent.com/Indar321/Indar-Portfolio/main/bg.jpg';
       stage.style.setProperty('--img', `url("${imageUrl}")`);
 
       const spots = isMobile ? mobileSpots : desktopSpots;
@@ -240,8 +240,8 @@ export default function Hero() {
       <div className="scroll">
         <div className="stage">
           <picture className="room-picture">
-            <source media="(max-width: 700px)" srcSet="/mobile-room.webp" />
-            <img className="room" src="/bg.jpg" alt="Pixel art design studio" />
+            <source media="(max-width: 700px)" srcSet="https://raw.githubusercontent.com/Indar321/Indar-Portfolio/main/mobile-room.webp" />
+            <img className="room" src="https://raw.githubusercontent.com/Indar321/Indar-Portfolio/main/bg.jpg" alt="Pixel art design studio" />
           </picture>
           <div className="shadow"></div>
           <div className="hero-char" role="img" aria-label="Pixel art designer"></div>

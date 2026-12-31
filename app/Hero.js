@@ -163,7 +163,7 @@ export default function Hero() {
       const isMobile = window.matchMedia('(max-width: 700px)').matches;
       const imageWidth = isMobile ? 864 : 1672;
       const imageHeight = isMobile ? 1536 : 941;
-      const standHeight = isMobile ? 0.30 * imageHeight : 0.70 * imageHeight;
+      const standHeight = isMobile ? 0.52 * imageHeight : 0.70 * imageHeight;
       const scale = standHeight / M.stand;
 
       character.style.width = `${(M.W * scale / imageWidth) * 100}%`;

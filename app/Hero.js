@@ -5,11 +5,12 @@ export default function Hero() {
   useEffect(() => {
 const M={"W": 250, "H": 445, "cols": 8, "stand": 429, "names": ["front", "fr", "right", "left", "fl", "up", "down", "idle", "laugh", "smile", "think", "idea", "surprised", "shocked", "angry", "sad", "sleepy", "stretch", "relax", "work", "draw", "paint", "design", "code", "read", "drink", "eat", "dance", "groove", "funny", "peace", "thumbs", "heart", "cool", "selfie", "travel"]};
 const root=document.getElementById('hero'),stage=root.querySelector('.stage'),ch=root.querySelector('.hero-char'),say=root.querySelector('.say'),sc=root.querySelector('.scroll');
-let busy=0,facing='front',pokes=[];
-function show(n){const i=M.names.indexOf(n);ch.style.backgroundPosition=`${(i%M.cols)/(M.cols-1)*100}% ${Math.floor(i/M.cols)/4*100}%`}
+let busy=0,facing='front',pokes=[],angle=0;
+function show(n){const i=M.names.indexOf(n);ch.style.backgroundImage='url(/atlas.webp)';ch.style.backgroundSize='800% 500%';ch.style.backgroundPosition=`${(i%M.cols)/(M.cols-1)*100}% ${Math.floor(i/M.cols)/4*100}%`}
+function showAngle(deg){const frame=Math.round((((deg%360)+360)%360)/12)%30;ch.style.backgroundImage='url(/turnaround-30-frames.webp)';ch.style.backgroundSize='600% 500%';ch.style.backgroundPosition=`${(frame%6)/5*100}% ${Math.floor(frame/6)/4*100}%`}
 function react(name,text){
   clearTimeout(busy);show(name);say.textContent=text;say.classList.add('on');
-  busy=setTimeout(()=>{busy=0;say.classList.remove('on');show(facing)},2600);
+  busy=setTimeout(()=>{busy=0;say.classList.remove('on');showAngle(angle)},2600);
 }
 /* [x, y, width, height] in background-image pixels, then pose and line */
 const spots=[
@@ -52,19 +53,17 @@ for(const [x,y,w,h,pose,text,label] of spots){
   for(const [k,v] of [['--sx',`${167200/w}%`],['--sy',`${94100/h}%`],['--px',`${x/(1672-w)*100}%`],['--py',`${y/(941-h)*100}%`]])b.style.setProperty(k,v);
   stage.appendChild(b);
 }
-/* Turn toward the pointer. He never moves or changes size. */
-let rest;
+/* Rotate the character through 30 sprite angles. Pointer position maps to a full turn. */
 function look(e){
   const r=stage.getBoundingClientRect();
-  const dx=(e.clientX-r.left)/r.width-.53,dy=(e.clientY-r.top)/r.height-.3;
-  facing=Math.abs(dx)<.06?(dy<-.16?'up':dy>.3?'down':'front'):dx>0?(dx>.24?'right':'fr'):(dx<-.24?'left':'fl');
-  if(!busy)show(facing);
-  clearTimeout(rest);rest=setTimeout(()=>{facing='front';if(!busy)show('front')},5000);
+  const dx=e.clientX-(r.left+r.width*.53),dy=e.clientY-(r.top+r.height*.55);
+  angle=(Math.atan2(dx,-dy)*180/Math.PI+360)%360;
+  if(!busy)showAngle(angle);
 }
 const ac=new AbortController();
-addEventListener('pointermove',look,{signal:ac.signal});addEventListener('pointerdown',look,{signal:ac.signal});
+stage.addEventListener('pointermove',look,{signal:ac.signal});stage.addEventListener('pointerdown',look,{signal:ac.signal});
 sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)*.53;
-show('front');
+showAngle(0);
 return ()=>{ac.abort();clearTimeout(busy);clearTimeout(rest);root.querySelectorAll('.spot').forEach(b=>b.remove())};
   }, []);
   return (

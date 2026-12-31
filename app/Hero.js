@@ -18,7 +18,8 @@ let busy=0,facing='y5',current='y5',timer=0,pokes=[];
 const FRONT='y5',STAND=0.70*941;
 const k=STAND/M.stand;
 ch.style.width=`${M.W*k/16.72}%`;ch.style.height=`${M.H*k/9.41}%`;
-const CELL_SCALE=0.90;\nch.style.backgroundSize=`${M.cols*CELL_SCALE*100}% ${M.rows*CELL_SCALE*100}%`;
+const CELL_SCALE=0.90;
+ch.style.backgroundSize=`${M.cols*CELL_SCALE*100}% ${M.rows*CELL_SCALE*100}%`;
 function show(n){const i=poseIndex[n]??poseIndex[FRONT];const col=i%M.cols,row=Math.floor(i/M.cols);const px=(col*CELL_SCALE+(1-CELL_SCALE)/2)/(M.cols*CELL_SCALE-1)*100;const py=(row*CELL_SCALE+(1-CELL_SCALE)/2)/(M.rows*CELL_SCALE-1)*100;ch.style.backgroundPosition=`${px}% ${py}%`;}
 function react(name,text){
   clearTimeout(busy);clearInterval(timer);timer=0;show(name);say.textContent=text;say.classList.add('on');

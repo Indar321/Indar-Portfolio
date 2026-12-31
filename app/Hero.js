@@ -3,14 +3,23 @@ import { useEffect } from 'react';
 
 export default function Hero() {
   useEffect(() => {
-const M={"W": 222, "H": 294, "cols": 8, "rows": 6, "stand": 283, "names": ["y0", "y1", "y2", "y3", "y4", "y5", "y6", "y7", "y8", "y9", "u0", "u1", "u2", "u3", "u4", "d0", "d1", "d2", "d3", "d4", "neutral", "laugh", "smile", "think", "idea", "surprised", "shocked", "angry", "sleepy", "stretch", "relax", "work", "paint", "design", "code", "read", "drink", "eat", "dance", "groove", "funny", "peace", "thumbs", "heart", "cool", "selfie", "travel"]};
+const M={W:222,H:294,cols:8,rows:6,stand:283};
+const poseIndex={
+  y0:0,y1:1,y2:2,y3:3,y4:4,y5:5,y6:6,y7:7,y8:8,y9:9,
+  u0:10,u1:11,u2:12,u3:13,u4:14,u5:15,u6:16,u7:17,u8:18,u9:19,
+  d0:20,d1:21,d2:22,d3:23,d4:24,d5:25,d6:26,d7:27,d8:28,d9:29,
+  heart:30,selfie:31,read:32,idea:33,design:34,code:35,smile:36,
+  thumbs:37,sleepy:38,travel:39,paint:40,work:41,drink:42,
+  shocked:43,dance:44,groove:45,peace:46,
+  neutral:24,laugh:36,funny:36,cool:37,think:33,eat:42,surprised:43,angry:33,stretch:36,relax:41
+};
 const root=document.getElementById('hero'),stage=root.querySelector('.stage'),ch=root.querySelector('.hero-char'),say=root.querySelector('.say'),sc=root.querySelector('.scroll');
 let busy=0,facing='y5',current='y5',timer=0,pokes=[];
-const FRONT='y5',STAND=0.72*941;
+const FRONT='y5',STAND=0.70*941;
 const k=STAND/M.stand;
 ch.style.width=`${M.W*k/16.72}%`;ch.style.height=`${M.H*k/9.41}%`;
 ch.style.backgroundSize=`${M.cols*100}% ${M.rows*100}%`;
-function show(n){const i=M.names.indexOf(n);ch.style.backgroundPosition=`${(i%M.cols)/(M.cols-1)*100}% ${Math.floor(i/M.cols)/(M.rows-1)*100}%`}
+function show(n){const i=poseIndex[n]??poseIndex[FRONT];ch.style.backgroundPosition=`${(i%M.cols)/(M.cols-1)*100}% ${Math.floor(i/M.cols)/(M.rows-1)*100}%`}
 function react(name,text){
   clearTimeout(busy);clearInterval(timer);timer=0;show(name);say.textContent=text;say.classList.add('on');
   busy=setTimeout(()=>{busy=0;say.classList.remove('on');current=FRONT;show(current);turn()},2600);
@@ -73,7 +82,7 @@ function look(e){
   const r=stage.getBoundingClientRect();
   const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.3;
   const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
-  if(Math.abs(dx)<.07&&Math.abs(dy)>.1)facing=(dy<0?'u':'d')+clamp(Math.round(Math.abs(dy)*10),1,dy<0?3:4);
+  if(Math.abs(dx)<.07&&Math.abs(dy)>.1)facing=(dy<0?'u':'d')+clamp(Math.round(Math.abs(dy)*10),1,9);
   else facing='y'+clamp(Math.round(5+dx*13),0,9);
   turn();
   clearTimeout(rest);rest=setTimeout(()=>{facing=FRONT;turn()},5000);

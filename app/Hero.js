@@ -8,10 +8,10 @@ const poseIndex={
   y0:0,y1:1,y2:2,y3:3,y4:4,y5:5,y6:6,y7:7,y8:8,y9:9,
   u0:10,u1:11,u2:12,u3:13,u4:14,u5:15,u6:16,u7:17,u8:18,u9:19,
   d0:20,d1:21,d2:22,d3:23,d4:24,d5:25,d6:26,d7:27,d8:28,d9:29,
-  heart:30,selfie:31,read:32,idea:33,design:34,code:35,smile:36,
-  thumbs:37,sleepy:38,travel:39,paint:40,work:41,drink:42,
-  shocked:43,dance:44,groove:45,peace:46,
-  neutral:24,laugh:36,funny:36,cool:37,think:33,eat:42,surprised:43,angry:33,stretch:36,relax:41
+  neutral:24,laugh:25,smile:26,think:27,surprised:28,angry:29,sleepy:30,stretch:31,
+  paint:32,design:33,code:34,read:35,drink:36,eat:37,dance:38,groove:39,
+  funny:40,peace:41,thumbs:42,heart:43,cool:44,selfie:45,travel:46,
+  idea:27,shocked:28,work:33,relax:31
 };
 const root=document.getElementById('hero'),stage=root.querySelector('.stage'),ch=root.querySelector('.hero-char'),say=root.querySelector('.say'),sc=root.querySelector('.scroll');
 let busy=0,facing='y5',current='y5',timer=0,pokes=[];
@@ -22,15 +22,15 @@ ch.style.backgroundSize=`${M.cols*100}% ${M.rows*100}%`;
 function show(n){const i=poseIndex[n]??poseIndex[FRONT];ch.style.backgroundPosition=`${(i%M.cols)/(M.cols-1)*100}% ${Math.floor(i/M.cols)/(M.rows-1)*100}%`}
 function react(name,text){
   clearTimeout(busy);clearInterval(timer);timer=0;show(name);say.textContent=text;say.classList.add('on');
-  busy=setTimeout(()=>{busy=0;say.classList.remove('on');current=FRONT;show(current);turn()},2600);
+  busy=setTimeout(()=>{busy=0;say.classList.remove('on');current=name;facing=FRONT;turn()},2600);
 }
 /* [x, y, width, height] in background-image pixels, then pose and line */
 const spots=[
  [195,140,115,140,'heart','Thanks for the love!','Play button award'],
  [110,225,80,55,'selfie','Say cheese!','Camera'],
  [100,0,430,100,'read','Always learning.','Bookshelf'],
- [335,125,185,215,'idea','Design, develop, brand, create!','Skills board'],
- [135,340,245,72,'design','Designing in my favourite tools.','Design apps'],
+ [335,125,185,215,'design','Design, develop, brand, create!','Skills board'],
+ [135,340,245,72,'paint','Designing in my favourite tools.','Design apps'],
  [80,425,355,80,'code','Shipping code…','Dev tools'],
  [555,15,195,275,'smile','That’s me!','Title poster'],
  [1030,65,175,220,'thumbs','I can do all of these.','Services list'],

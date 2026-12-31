@@ -98,7 +98,7 @@ export default function Hero() {
     function show(name) {
       const index = poseIndex[name] ?? poseIndex.y5;
       character.style.backgroundPosition =
-        \`\${(index % M.cols) / (M.cols - 1) * 100}% \${Math.floor(index / M.cols) / (M.rows - 1) * 100}%\`;
+        \`${(index % M.cols) / (M.cols - 1) * 100}% ${Math.floor(index / M.cols) / (M.rows - 1) * 100}%\`;
     }
 
     function turn() {
@@ -166,12 +166,12 @@ export default function Hero() {
       const standHeight = isMobile ? 0.30 * imageHeight : 0.70 * imageHeight;
       const scale = standHeight / M.stand;
 
-      character.style.width = \`\${(M.W * scale / imageWidth) * 100}%\`;
-      character.style.height = \`\${(M.H * scale / imageHeight) * 100}%\`;
-      character.style.backgroundSize = \`\${M.cols * 100}% \${M.rows * 100}%\`;
+      character.style.width = \`${(M.W * scale / imageWidth) * 100}%\`;
+      character.style.height = \`${(M.H * scale / imageHeight) * 100}%\`;
+      character.style.backgroundSize = \`${M.cols * 100}% ${M.rows * 100}%\`;
 
       const imageUrl = isMobile ? '/mobile-room.webp' : '/bg.jpg';
-      stage.style.setProperty('--img', \`url("\${imageUrl}")\`);
+      stage.style.setProperty('--img', \`url("${imageUrl}")\`);
 
       const spots = isMobile ? mobileSpots : desktopSpots;
       for (const [x,y,w,h,pose,message,label] of spots) {
@@ -183,7 +183,7 @@ export default function Hero() {
         if (y < 60) button.classList.add('low');
         if (!pose) button.classList.add('me');
 
-        button.style.cssText = \`left:\${x / imageWidth * 100}%;top:\${y / imageHeight * 100}%;width:\${w / imageWidth * 100}%;height:\${h / imageHeight * 100}%\`;
+        button.style.cssText = \`left:${x / imageWidth * 100}%;top:${y / imageHeight * 100}%;width:${w / imageWidth * 100}%;height:${h / imageHeight * 100}%\`;
         button.addEventListener('click', () => {
           if (pose) {
             react(pose, message);
@@ -201,10 +201,10 @@ export default function Hero() {
 
         const cropX = x / (imageWidth - w) * 100;
         const cropY = y / (imageHeight - h) * 100;
-        button.style.setProperty('--sx', \`\${imageWidth * 100 / w}%\`);
-        button.style.setProperty('--sy', \`\${imageHeight * 100 / h}%\`);
-        button.style.setProperty('--px', \`\${cropX}%\`);
-        button.style.setProperty('--py', \`\${cropY}%\`);
+        button.style.setProperty('--sx', \`${imageWidth * 100 / w}%\`);
+        button.style.setProperty('--sy', \`${imageHeight * 100 / h}%\`);
+        button.style.setProperty('--px', \`${cropX}%\`);
+        button.style.setProperty('--py', \`${cropY}%\`);
         stage.appendChild(button);
         activeButtons.push(button);
       }

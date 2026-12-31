@@ -160,16 +160,27 @@ export default function Home() {
           <div className="hero-footnote"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /><span>01 — 04</span></div>
         </div>
 
-        <div className="character-stage" aria-label="Interactive pixel-art designer">
-          <div className="stage-topline"><span>CHARACTER_001</span><span className="live-dot">● LIVE REACTION</span></div>
-          <div className="pixel-grid" aria-hidden="true" />
-          <motion.div className="character-aura" animate={{ opacity: [0.25, 0.48, 0.25], scale: [0.94, 1.04, 0.94] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} />
-          <div className="character-wrap">
-            <PixelDesigner mood={mood} lookX={look.x} lookY={look.y} />
+        <div className="studio-scene" aria-label="Interactive pixel-art designer standing in his creative studio">
+          <div className="studio-window"><span className="window-sun" /><span className="window-skyline" /></div>
+          <div className="studio-shelf shelf-one"><i /><i /><i /><b>✦</b></div>
+          <div className="studio-shelf shelf-two"><i /><i /><i /></div>
+          <div className="studio-poster poster-one">GRAPHIC<br/>DESIGNER<br/><em>&</em><br/>DEVELOPER</div>
+          <div className="studio-poster poster-two">☑ UI / UX<br/>☑ BRANDING<br/>☑ WEB DESIGN<br/>☑ DEVELOPMENT<br/>☑ CONTENT</div>
+          <div className="studio-neon">&lt;/&gt;</div>
+          <div className="studio-screen screen-left"><span>▰ ▰ ▰</span><b>◢</b><i>VISUAL<br/>STUDY_01</i></div>
+          <div className="studio-screen screen-right"><span>01&nbsp; 02&nbsp; 03</span><b>const idea = () =&gt; ✦;</b><i>CREATIVE CODE</i></div>
+          <div className="studio-desk"><span className="desk-top" /><span className="desk-leg leg-left" /><span className="desk-leg leg-right" /><span className="desk-drawer" /></div>
+          <div className="studio-chair"><i/><b/></div>
+          <div className="studio-lamp"><i/><b/></div>
+          <div className="studio-plant plant-left"><i/><i/><i/><b/></div>
+          <div className="studio-plant plant-right"><i/><i/><i/><b/></div>
+          <div className="studio-rug" />
+          <div className="studio-character">
+            <motion.div className="character-aura" animate={{ opacity: [0.15, 0.3, 0.15], scale: [0.94, 1.04, 0.94] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} />
+            <div className="character-wrap"><PixelDesigner mood={mood} lookX={look.x} lookY={look.y} /></div>
           </div>
           <div className="character-status"><span className="status-cursor">▮</span><span>{mood === "idle" ? (isPointerActive ? "LOOKING AT YOUR CURSOR" : "WAITING FOR A NEW IDEA") : mood === "draw" ? "SKETCHING SOMETHING NEW" : mood === "laugh" ? "FOUND THAT QUITE FUNNY" : mood === "sad" ? "A LITTLE PIXEL OF SADNESS" : "RUSHING TO THE NEXT IDEA"}</span></div>
           <div className="stage-hint"><Asterisk size={14} /> MOVE YOUR CURSOR — HE FOLLOWS</div>
-          <div className="stage-corner corner-tl">✳</div><div className="stage-corner corner-br">✳</div>
         </div>
         <div className="hero-index">IP / PORTFOLIO <span>© 2026</span></div>
       </section>

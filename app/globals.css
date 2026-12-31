@@ -5,7 +5,7 @@ body{margin:0;background:#17131f}
 #hero .stage{position:relative;width:min(100%,160svh);min-width:620px;margin:auto;aspect-ratio:1672/941;container-type:inline-size}
 #hero .room-picture,#hero .room{width:100%;height:100%;display:block}
 #hero .room-picture img{object-fit:fill}
-#hero .hero-char{position:absolute;left:50%;bottom:7.5%;translate:-50% 0;pointer-events:none;background:url(/atlas.webp) 0 0 no-repeat}
+#hero .hero-char{position:absolute;left:50%;bottom:7.5%;translate:-50% 0;pointer-events:none;background:url(https://raw.githubusercontent.com/Indar321/Indar-Portfolio/main/atlas.webp) 0 0 no-repeat}
 #hero .shadow{position:absolute;left:50%;bottom:6.4%;width:9%;height:2.4%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,#07040ecc,transparent);pointer-events:none}
 #hero .spot{position:absolute;background:none;border:0;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;padding:0;touch-action:manipulation}
 #hero .spot::before{content:"";position:absolute;inset:0;background:var(--img) var(--px) var(--py)/var(--sx) var(--sy) no-repeat;-webkit-mask:radial-gradient(closest-side,#000 68%,transparent);mask:radial-gradient(closest-side,#000 68%,transparent);opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1),filter .25s}

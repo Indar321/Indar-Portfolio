@@ -1,35 +1,3 @@
-import Hero from './Hero';
-import ContactForm from './ContactForm';
-
-// Edit this list to change the "My work" cards.
-const projects = [
-  { name: 'Virox', text: 'Independent Indian streetwear brand: oversized graphic tees.', url: 'https://virox.in' },
-  { name: 'Digital Trade', text: 'Content on AI, technology, business, design and marketing.', url: 'https://digital-trade.in' },
-  { name: 'DIGITALTRADE Studio', text: 'Logo design, brand identity, web development, Shopify and Blogger themes.' },
-];
-
-export default function Home() {
-  return (
-    <main>
-      <Hero />
-      <section id="work" className="sec">
-        <h2>My work</h2>
-        <div className="grid">
-          {projects.map((p) => {
-            const Tag = p.url ? 'a' : 'div';
-            return (
-              <Tag key={p.name} className="card" href={p.url}>
-                <h3>{p.name}</h3>
-                <p>{p.text}</p>
-              </Tag>
-            );
-          })}
-        </div>
-      </section>
-      <section id="contact" className="sec">
-        <h2>Contact me</h2>
-        <ContactForm />
-      </section>
-    </main>
-  );
-}
+import Link from 'next/link';import Hero from './Hero';
+const featured=[['01','VIROX','FASHION / E-COMMERCE','tone-lime'],['02','DIGITAL TRADE','MEDIA / CREATIVE','tone-pink'],['03','NIRVAAN','APPAREL / BRANDING','tone-cream']];
+export default function Home(){return <main><Hero/><section className="home-intro"><div className="eyebrow">INDEPENDENT DESIGNER & DEVELOPER / INDIA</div><h2>MAKING DIGITAL<br/>FEEL <em>DIFFERENT.</em></h2><div className="home-intro-bottom"><p>I shape identities and build digital experiences for people with something to say. Thoughtful design, bold ideas and details that make the difference.</p><Link className="text-link" href="/about">A LITTLE ABOUT ME ↗</Link></div></section><section className="home-work"><div className="section-heading"><div><span className="eyebrow">01 / SELECTED WORK</span><h2>RECENT <em>PROJECTS.</em></h2></div><Link className="text-link" href="/work">VIEW ALL WORK ↗</Link></div><div className="featured-grid">{featured.map(([n,name,type,tone])=><Link className={'featured-card '+tone} href="/work" key={n}><span>{n} / {type}</span><strong>{name}</strong><i>↗</i></Link>)}</div></section><section className="home-services"><span className="eyebrow">02 / HOW I CAN HELP</span><h2>FROM FIRST THOUGHT<br/>TO <em>FINAL PIXEL.</em></h2><div className="home-service-links">{['Brand identity','Graphic design','Web design & development','E-commerce','UI / UX'].map((s,i)=><Link href="/services" key={s}><span>0{i+1}</span>{s}<b>↗</b></Link>)}</div><Link className="pixel-button" href="/services">ALL SERVICES <span>↗</span></Link></section><section className="home-contact"><span className="eyebrow">03 / YOUR TURN</span><h2>GOT A GOOD<br/><em>IDEA?</em></h2><Link className="pixel-button light-button" href="/contact">LET’S MAKE IT REAL <span>↗</span></Link></section></main>}

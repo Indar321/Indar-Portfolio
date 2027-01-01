@@ -116,3 +116,25 @@ body{background:var(--paper);color:var(--ink)}
   #hero .intro p{font-size:12px}
   #hero .cta a{border-color:var(--acid)}
 }
+
+
+/* Final desktop header + hero alignment: transparent header, undistorted room art. */
+@media (min-width:761px){
+  .site-header{
+    top:0;left:0;right:0;margin:0;height:76px;
+    background:transparent!important;border:0!important;
+    box-shadow:none!important;backdrop-filter:none!important;
+  }
+  #hero{margin:0;border:0;height:100svh;min-height:100svh;overflow:hidden}
+  #hero .scroll{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+  #hero .stage{
+    position:absolute;left:50%;top:50%;
+    width:max(100vw,177.7896svh);
+    height:auto;
+    aspect-ratio:1672 / 941;
+    max-width:none;min-width:0;margin:0;
+    transform:translate(-50%,-50%);
+  }
+  #hero .room-picture{position:absolute;inset:0;width:100%;height:100%}
+  #hero .room{display:block;width:100%;height:100%;object-fit:cover}
+}

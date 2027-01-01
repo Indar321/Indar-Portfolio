@@ -1,0 +1,1 @@
+export default function PageIntro({number,kicker,title,description}){return <section className="page-intro"><div className="eyebrow"><span>{number}</span> / {kicker}</div><h1>{title}</h1><p>{description}</p></section>}
